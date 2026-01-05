@@ -1,0 +1,1602 @@
+******************************************************************************
+            TI ARM Clang Linker PC v4.0.1                      
+******************************************************************************
+>> Linked Sun Jan  4 17:32:51 2026
+
+OUTPUT FILE NAME:   <uart_echo_am243x-lp_r5fss0-0_freertos_ti-arm-clang.out>
+ENTRY POINT SYMBOL: "_vectors"  address: 00000000
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  R5F_VECS              00000000   00000040  00000040  00000000  RWIX
+  R5F_TCMA              00000040   00007fc0  00000000  00007fc0  RWIX
+  R5F_TCMB0             41010000   00008000  00000000  00008000  RWIX
+  FLASH                 60100000   00080000  00000000  00080000  RWIX
+  NON_CACHE_MEM         70060000   00008000  00000000  00008000  RWIX
+  MSRAM                 70080000   00040000  000200e0  0001ff20  RWIX
+  USER_SHM_MEM          701d0000   00000180  00000000  00000180  RWIX
+  LOG_SHM_MEM           701d0180   00003e80  00000000  00003e80  RWIX
+  RTOS_NORTOS_IPC_SHM_M 701d4000   0000c000  00000000  0000c000  RWIX
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00000040   00000040    r-x
+  00000000    00000000    00000040   00000040    r-x .vectors
+70080000    70080000    00012a20   00000000    rw-
+  70080000    70080000    00006a20   00000000    rw- .bss
+  70086a20    70086a20    00008000   00000000    rw- .sysmem
+  7008ea20    7008ea20    00004000   00000000    rw- .stack
+70092a20    70092a20    0000be88   0000be88    r-x
+  70092a20    70092a20    00009560   00009560    r-x .text
+  7009bf80    7009bf80    000010d0   000010d0    r-- .rodata
+  7009d050    7009d050    00000e30   00000e30    r-x .text.hwi
+  7009de80    7009de80    000004a0   000004a0    r-x .text.cache
+  7009e320    7009e320    000003c0   000003c0    r-x .text.mpu
+  7009e6e0    7009e6e0    000001c0   000001c0    r-x .text.boot
+  7009e8a0    7009e8a0    00000008   00000008    r-x .text:abort
+7009e8a8    7009e8a8    00001838   00000438    rw-
+  7009e8a8    7009e8a8    00000438   00000438    rw- .data
+  7009ece0    7009ece0    00000100   00000000    rw- .irqstack
+  7009ede0    7009ede0    00000100   00000000    rw- .fiqstack
+  7009eee0    7009eee0    00001000   00000000    rw- .svcstack
+  7009fee0    7009fee0    00000100   00000000    rw- .abortstack
+  7009ffe0    7009ffe0    00000100   00000000    rw- .undefinedstack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.vectors   0    00000000    00000040     
+                  00000000    00000040     freertos.am243x.r5f.ti-arm-clang.debug.lib : HwiP_armv7r_vectors_freertos_asm.obj (.vectors)
+
+.bss       0    70080000    00006a20     UNINITIALIZED
+                  70080000    00004000     (.common:gMainTaskStack)
+                  70084000    00001000     freertos.am243x.r5f.ti-arm-clang.debug.lib : port.obj (.bss.uxIdleTaskStack)
+                  70085000    00000808     (.common:gHwiCtrl)
+                  70085808    00000400                                                : port.obj (.bss.uxTimerTaskStack)
+                  70085c08    00000348     ti_drivers_config.o (.bss.gUartObjects)
+                  70085f50    00000280     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.bss.pxReadyTasksLists)
+                  700861d0    00000120     libsysbm.a : trgmsg.c.obj (.bss:_CIOBUF_)
+                  700862f0    00000100     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.bss.prvCheckForValidListAndQueue.ucStaticTimerQueueStorage)
+                  700863f0    00000100     (.common:xQueueRegistry)
+                  700864f0    000000a0     libc.a : defs.c.obj (.bss.__TI_tmpnams)
+                  70086590    000000a0     (.common:gTaskP_ctrl)
+                  70086630    00000098     freertos.am243x.r5f.ti-arm-clang.debug.lib : DebugP_freertos.obj (.bss.gDebugLogLockObj)
+                  700866c8    00000098                                                : port.obj (.bss.xIdleTaskTCB)
+                  70086760    00000098                                                : port.obj (.bss.xTimerTaskTCB)
+                  700867f8    00000098     (.common:gMainTaskObj)
+                  70086890    00000050                                                : timers.obj (.bss.prvCheckForValidListAndQueue.xStaticTimerQueue)
+                  700868e0    00000050     (.common:gRovDummyQueue)
+                  70086930    00000018     (.common:gClockCtrl)
+                  70086948    00000014                                                : timers.obj (.bss.xActiveTimerList1)
+                  7008695c    00000014                                                : timers.obj (.bss.xActiveTimerList2)
+                  70086970    00000014                                                : tasks.obj (.bss.xDelayedTaskList1)
+                  70086984    00000014                                                : tasks.obj (.bss.xDelayedTaskList2)
+                  70086998    00000014                                                : tasks.obj (.bss.xPendingReadyList)
+                  700869ac    00000014                                                : tasks.obj (.bss.xSuspendedTaskList)
+                  700869c0    00000014                                                : tasks.obj (.bss.xTasksWaitingTermination)
+                  700869d4    00000008     libsysbm.a : hostopen.c.obj (.bss.parmbuf)
+                  700869dc    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : HwiP_armv7r_handlers_freertos.obj (.bss.gdummy)
+                  700869e0    00000004                                                : HwiP_armv7r_vim.obj (.bss.gdummy)
+                  700869e4    00000004                                                : timers.obj (.bss.pxCurrentTimerList)
+                  700869e8    00000004                                                : tasks.obj (.bss.pxDelayedTaskList)
+                  700869ec    00000004                                                : tasks.obj (.bss.pxOverflowDelayedTaskList)
+                  700869f0    00000004                                                : timers.obj (.bss.pxOverflowTimerList)
+                  700869f4    00000004     main.o (.bss.state_mutex)
+                  700869f8    00000004     libc.a : memory.c.obj (.bss.sys_free)
+                  700869fc    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.bss.xIdleTaskHandles)
+                  70086a00    00000004     (.common:gMainTask)
+                  70086a04    0000001c     --HOLE--
+
+.sysmem    0    70086a20    00008000     UNINITIALIZED
+                  70086a20    00000010     libc.a : memory.c.obj (.sysmem)
+                  70086a30    00007ff0     --HOLE--
+
+.stack     0    7008ea20    00004000     UNINITIALIZED
+                  7008ea20    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : boot_armv7r_asm.obj (.stack)
+                  7008ea24    00003ffc     --HOLE--
+
+.text      0    70092a20    00009560     
+                  70092a20    00000a34     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._vsnprintf)
+                  70093454    0000000c     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memclr)
+                  70093460    000005e2     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._ftoa)
+                  70093a42    00000002     --HOLE-- [fill = 0]
+                  70093a44    0000000c     libc.a : memory.c.obj (.text.malloc)
+                  70093a50    000004b0     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._etoa)
+                  70093f00    00000390     libc.a : strcmp32.S.obj (.text:strcmp)
+                  70094290    000002ce     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_service)
+                  7009455e    00000002     --HOLE-- [fill = 0]
+                  70094560    0000027a     freertos.am243x.r5f.ti-arm-clang.debug.lib : TimerP.obj (.text.TimerP_setup)
+                  700947da    00000002     --HOLE-- [fill = 0]
+                  700947dc    00000004     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_ldiv0)
+                  700947e0    00000266     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskIncrementTick)
+                  70094a46    00000002     --HOLE-- [fill = 0]
+                  70094a48    00000004     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  70094a4c    00000004     libc.a : _lock.c.obj (.text._nop)
+                  70094a50    0000025a     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskResumeAll)
+                  70094caa    00000002     --HOLE-- [fill = 0]
+                  70094cac    00000004     libc.a : fseek.c.obj (.text.fseek)
+                  70094cb0    0000023e     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._ntoa_format)
+                  70094eee    00000002     --HOLE-- [fill = 0]
+                  70094ef0    00000220                                                : queue.obj (.text.xQueueGenericSend)
+                  70095110    0000020a                                                : queue.obj (.text.xQueueSemaphoreTake)
+                  7009531a    00000002     --HOLE-- [fill = 0]
+                  7009531c    00000004     libsysbm.a : remove.c.obj (.text.remove)
+                  70095320    000001d8     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueReceive)
+                  700954f8    00000008     --HOLE-- [fill = 0]
+                  70095500    000001bc                                                : tasks.obj (.text.xTaskRemoveFromEventList)
+                  700956bc    00000004     --HOLE-- [fill = 0]
+                  700956c0    000001b4     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : soc.obj (.text.SOC_moduleSetClockFrequency)
+                  70095874    0000000c     --HOLE-- [fill = 0]
+                  70095880    000001b4                                                        : soc.obj (.text.SOC_moduleSetClockFrequencyWithParent)
+                  70095a34    000001a8     libc.a : memory.c.obj (.text.free)
+                  70095bdc    000001a4            : memory.c.obj (.text.aligned_alloc)
+                  70095d80    000001a4     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvProcessReceivedCommands)
+                  70095f24    0000000c     --HOLE-- [fill = 0]
+                  70095f30    000001a0                                                : tasks.obj (.text.vTaskSwitchContext)
+                  700960d0    0000019a                                                : tasks.obj (.text.vTaskPriorityDisinheritAfterTimeout)
+                  7009626a    00000006     --HOLE-- [fill = 0]
+                  70096270    00000186                                                : ClockP_freertos_r5.obj (.text.ClockP_init)
+                  700963f6    0000000a     --HOLE-- [fill = 0]
+                  70096400    00000170                                                : queue.obj (.text.xQueueGiveFromISR)
+                  70096570    00000162     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmQueryModuleClkFreq)
+                  700966d2    0000000e     --HOLE-- [fill = 0]
+                  700966e0    0000015c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvAddNewTaskToReadyList)
+                  7009683c    00000004     --HOLE-- [fill = 0]
+                  70096840    0000015c                                                : tasks.obj (.text.xTaskPriorityInherit)
+                  7009699c    00000004     --HOLE-- [fill = 0]
+                  700969a0    0000014e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.text.Pinmux_config)
+                  70096aee    00000002     --HOLE-- [fill = 0]
+                  70096af0    0000014e     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskPriorityDisinherit)
+                  70096c3e    00000002     --HOLE-- [fill = 0]
+                  70096c40    0000014c                                                : queue.obj (.text.xQueueReceiveFromISR)
+                  70096d8c    00000004     --HOLE-- [fill = 0]
+                  70096d90    00000148     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmSetModuleClkFreq)
+                  70096ed8    00000008     --HOLE-- [fill = 0]
+                  70096ee0    00000144     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvInitialiseNewTask)
+                  70097024    00000144     libc.a : setvbuf.c.obj (.text.setvbuf)
+                  70097168    00000008     --HOLE-- [fill = 0]
+                  70097170    00000142     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_sendMessage)
+                  700972b2    0000000e     --HOLE-- [fill = 0]
+                  700972c0    00000138     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._ntoa_long_long)
+                  700973f8    00000008     --HOLE-- [fill = 0]
+                  70097400    00000134                                                : tasks.obj (.text.vTaskDelete)
+                  70097534    0000000c     --HOLE-- [fill = 0]
+                  70097540    00000130     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_recvMessage)
+                  70097670    00000128     freertos.am243x.r5f.ti-arm-clang.debug.lib : port.obj (.text.pxPortInitialiseStack)
+                  70097798    00000118     libclang_rt.builtins.a : udivmoddi4.S.obj (.text)
+                  700978b0    00000114     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._ntoa_long)
+                  700979c4    0000000c     --HOLE-- [fill = 0]
+                  700979d0    0000010e                                                : queue.obj (.text.xQueueGenericReset)
+                  70097ade    00000002     --HOLE-- [fill = 0]
+                  70097ae0    00000106                                                : tasks.obj (.text.prvAddCurrentTaskToDelayedList)
+                  70097be6    0000000a     --HOLE-- [fill = 0]
+                  70097bf0    000000f4                                                : tasks.obj (.text.prvCreateStaticTask)
+                  70097ce4    000000f0     libc.a : fputc.c.obj (.text.fputc)
+                  70097dd4    0000000c     --HOLE-- [fill = 0]
+                  70097de0    000000ec     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueGenericCreateStatic)
+                  70097ecc    00000004     --HOLE-- [fill = 0]
+                  70097ed0    000000ea                                                : AddrTranslateP.obj (.text.AddrTranslateP_getLocalAddr)
+                  70097fba    00000006     --HOLE-- [fill = 0]
+                  70097fc0    000000e0                                                : tasks.obj (.text.xTaskCheckForTimeOut)
+                  700980a0    000000de     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_waitForMessage)
+                  7009817e    00000002     --HOLE-- [fill = 0]
+                  70098180    000000d4                                                        : pinmux.obj (.text.Pinmux_unlockMMR)
+                  70098254    0000000c     --HOLE-- [fill = 0]
+                  70098260    000000ce                                                        : sciclient.obj (.text.Sciclient_getCurrentContext)
+                  7009832e    00000002     --HOLE-- [fill = 0]
+                  70098330    000000cc     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.text.prvCopyDataToQueue)
+                  700983fc    00000004     --HOLE-- [fill = 0]
+                  70098400    000000ca                                                : ClockP_freertos.obj (.text.ClockP_getTimeUsec)
+                  700984ca    00000002     --HOLE-- [fill = 0]
+                  700984cc    000000c8     libc.a : getdevice.c.obj (.text.getdevice)
+                  70098594    0000000c     --HOLE-- [fill = 0]
+                  700985a0    000000c8     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvCreateIdleTasks)
+                  70098668    00000008     --HOLE-- [fill = 0]
+                  70098670    000000c2                                                : queue.obj (.text.vQueueAddToRegistry)
+                  70098732    0000000e     --HOLE-- [fill = 0]
+                  70098740    000000c0                                                : printf.obj (.text._out_rev)
+                  70098800    000000ba                                                : PmuP_armv7r.obj (.text.pmu)
+                  700988ba    00000006     --HOLE-- [fill = 0]
+                  700988c0    000000b4     main.o (.text.freertos_main)
+                  70098974    000000b4     libc.a : fseek.c.obj (.text.fseeko)
+                  70098a28    00000008     --HOLE-- [fill = 0]
+                  70098a30    000000b0     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : uart_v0.obj (.text.UART_init)
+                  70098ae0    000000b0     libc.a : fclose.c.obj (.text.__TI_closefile)
+                  70098b90    000000ae     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.text.prvUnlockQueue)
+                  70098c3e    00000002     --HOLE-- [fill = 0]
+                  70098c40    000000ae                                                : tasks.obj (.text.vTaskExitCritical)
+                  70098cee    00000002     --HOLE-- [fill = 0]
+                  70098cf0    000000ac                                                : queue.obj (.text.xQueueGenericCreate)
+                  70098d9c    00000004     --HOLE-- [fill = 0]
+                  70098da0    000000a6     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmGetModuleClkNumParent)
+                  70098e46    00000002     --HOLE-- [fill = 0]
+                  70098e48    000000a4     libc.a : memory.c.obj (.text.split)
+                  70098eec    00000004     --HOLE-- [fill = 0]
+                  70098ef0    000000a2     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvCheckForValidListAndQueue)
+                  70098f92    00000002     --HOLE-- [fill = 0]
+                  70098f94    000000a0     libsysbm.a : hostrename.c.obj (.text.HOSTrename)
+                  70099034    0000000c     --HOLE-- [fill = 0]
+                  70099040    000000a0     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_soc_priv.obj (.text.Sciclient_getContext)
+                  700990e0    0000009e     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.xTimerCreateTimerTask)
+                  7009917e    00000002     --HOLE-- [fill = 0]
+                  70099180    0000009c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmGetModuleClkFreq)
+                  7009921c    00000004     --HOLE-- [fill = 0]
+                  70099220    0000009c                                                        : sciclient_pm.obj (.text.Sciclient_pmGetModuleClkParent)
+                  700992bc    0000009c     libc.a : _io_perm.c.obj (.text.__TI_wrt_ok)
+                  70099358    00000008     --HOLE-- [fill = 0]
+                  70099360    0000009a     ti_power_clock_config.o (.text.Module_clockSetFrequency)
+                  700993fa    00000006     --HOLE-- [fill = 0]
+                  70099400    0000009a     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : soc.obj (.text.SOC_controlModuleUnlockMMR)
+                  7009949a    00000006     --HOLE-- [fill = 0]
+                  700994a0    0000009a                                                        : sciclient_pm.obj (.text.Sciclient_pmModuleGetClkStatus)
+                  7009953a    00000006     --HOLE-- [fill = 0]
+                  70099540    0000009a                                                        : sciclient_pm.obj (.text.Sciclient_pmSetModuleClkParent)
+                  700995da    00000002     --HOLE-- [fill = 0]
+                  700995dc    00000098     libsysbm.a : hostlseek.c.obj (.text.HOSTlseek)
+                  70099674    0000000c     --HOLE-- [fill = 0]
+                  70099680    00000096     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_init)
+                  70099716    00000002     --HOLE-- [fill = 0]
+                  70099718    00000094     libsysbm.a : hostopen.c.obj (.text.HOSTopen)
+                  700997ac    00000004     --HOLE-- [fill = 0]
+                  700997b0    00000094     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskStartScheduler)
+                  70099844    0000000c     --HOLE-- [fill = 0]
+                  70099850    00000092     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : soc.obj (.text.SOC_moduleClockEnable)
+                  700998e2    0000000e     --HOLE-- [fill = 0]
+                  700998f0    00000092                                                        : sciclient_pm.obj (.text.Sciclient_pmSetModuleState)
+                  70099982    0000000e     --HOLE-- [fill = 0]
+                  70099990    00000092     freertos.am243x.r5f.ti-arm-clang.debug.lib : DebugP_freertos.obj (.text._DebugP_logZone)
+                  70099a22    0000000e     --HOLE-- [fill = 0]
+                  70099a30    0000008e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmModuleClkRequest)
+                  70099abe    00000002     --HOLE-- [fill = 0]
+                  70099ac0    0000008e     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvCreateTask)
+                  70099b4e    00000002     --HOLE-- [fill = 0]
+                  70099b50    0000008e                                                : tasks.obj (.text.prvInitialiseTaskLists)
+                  70099bde    00000002     --HOLE-- [fill = 0]
+                  70099be0    0000008c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmGetModuleState)
+                  70099c6c    0000008c     libsysbm.a : close.c.obj (.text.close)
+                  70099cf8    00000008     --HOLE-- [fill = 0]
+                  70099d00    0000008c     main.o (.text.main)
+                  70099d8c    00000004     --HOLE-- [fill = 0]
+                  70099d90    0000008a     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskPlaceOnEventListRestricted)
+                  70099e1a    00000002     --HOLE-- [fill = 0]
+                  70099e1c    00000088     libc.a : fflush.c.obj (.text.__TI_doflush)
+                  70099ea4    0000000c     --HOLE-- [fill = 0]
+                  70099eb0    00000086     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : soc.obj (.text.SOC_controlModuleLockMMR)
+                  70099f36    0000000a     --HOLE-- [fill = 0]
+                  70099f40    00000086     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvInsertTimerInActiveList)
+                  70099fc6    0000000a     --HOLE-- [fill = 0]
+                  70099fd0    00000086                                                : timers.obj (.text.prvProcessTimerOrBlockTask)
+                  7009a056    00000002     --HOLE-- [fill = 0]
+                  7009a058    00000084     libsysbm.a : hostread.c.obj (.text.HOSTread)
+                  7009a0dc    00000084                : hostwrite.c.obj (.text.HOSTwrite)
+                  7009a160    00000082     freertos.am243x.r5f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.text.SemaphoreP_pend)
+                  7009a1e2    0000000e     --HOLE-- [fill = 0]
+                  7009a1f0    0000007c                                                : DebugP_log.obj (.text._DebugP_assert)
+                  7009a26c    00000004     --HOLE-- [fill = 0]
+                  7009a270    00000078                                                : queue.obj (.text.xQueueTakeMutexRecursive)
+                  7009a2e8    00000008     --HOLE-- [fill = 0]
+                  7009a2f0    00000076                                                : queue.obj (.text.xQueueGiveMutexRecursive)
+                  7009a366    0000000a     --HOLE-- [fill = 0]
+                  7009a370    0000006e                                                : SemaphoreP_freertos.obj (.text.SemaphoreP_constructMutex)
+                  7009a3de    00000002     --HOLE-- [fill = 0]
+                  7009a3e0    0000006e                                                : tasks.obj (.text.prvDeleteTCB)
+                  7009a44e    00000002     --HOLE-- [fill = 0]
+                  7009a450    0000006c     libsysbm.a : hostunlink.c.obj (.text.HOSTunlink)
+                  7009a4bc    00000004     --HOLE-- [fill = 0]
+                  7009a4c0    0000006c     main.o (.text.SystemState_Add)
+                  7009a52c    00000004     --HOLE-- [fill = 0]
+                  7009a530    0000006c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskDelay)
+                  7009a59c    00000004     --HOLE-- [fill = 0]
+                  7009a5a0    0000006c                                                : tasks.obj (.text.vTaskEnterCritical)
+                  7009a60c    00000004     --HOLE-- [fill = 0]
+                  7009a610    0000006a     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.text.Pinmux_lockMMR)
+                  7009a67a    00000006     --HOLE-- [fill = 0]
+                  7009a680    0000006a     freertos.am243x.r5f.ti-arm-clang.debug.lib : list.obj (.text.vListInsert)
+                  7009a6ea    00000006     --HOLE-- [fill = 0]
+                  7009a6f0    00000064                                                : TaskP_freertos.obj (.text.vApplicationLoadHook)
+                  7009a754    0000000c     --HOLE-- [fill = 0]
+                  7009a760    00000064                                                : queue.obj (.text.vQueueWaitForMessageRestricted)
+                  7009a7c4    0000000c     --HOLE-- [fill = 0]
+                  7009a7d0    00000062                                                : SemaphoreP_freertos.obj (.text.SemaphoreP_post)
+                  7009a832    00000002     --HOLE-- [fill = 0]
+                  7009a834    00000060     libsysbm.a : hostclose.c.obj (.text.HOSTclose)
+                  7009a894    0000000c     --HOLE-- [fill = 0]
+                  7009a8a0    0000005e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_pm.obj (.text.Sciclient_pmSetModuleRst)
+                  7009a8fe    00000002     --HOLE-- [fill = 0]
+                  7009a900    0000005c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskCreateStatic)
+                  7009a95c    00000004     --HOLE-- [fill = 0]
+                  7009a960    0000005a                                                : tasks.obj (.text.prvCheckTasksWaitingTermination)
+                  7009a9ba    00000002     --HOLE-- [fill = 0]
+                  7009a9bc    00000058     libc.a : fopen.c.obj (.text.__TI_cleanup)
+                  7009aa14    00000058     libsysbm.a : trgmsg.c.obj (.text.__TI_readmsg)
+                  7009aa6c    00000058                : trgmsg.c.obj (.text.__TI_writemsg)
+                  7009aac4    00000054     libc.a : exit.c.obj (.text.exit)
+                  7009ab18    00000054            : getdevice.c.obj (.text.finddevice)
+                  7009ab6c    00000004     --HOLE-- [fill = 0]
+                  7009ab70    00000054     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvProcessExpiredTimer)
+                  7009abc4    00000054     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  7009ac18    00000008     --HOLE-- [fill = 0]
+                  7009ac20    00000052     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_soc_priv.obj (.text.Sciclient_getDevId)
+                  7009ac72    0000000e     --HOLE-- [fill = 0]
+                  7009ac80    00000052     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvSwitchTimerLists)
+                  7009acd2    0000000e     --HOLE-- [fill = 0]
+                  7009ace0    00000052                                                : tasks.obj (.text.xTaskCreate)
+                  7009ad32    0000000e     --HOLE-- [fill = 0]
+                  7009ad40    0000004e                                                : TaskP_freertos.obj (.text.TaskP_loadUpdateAll)
+                  7009ad8e    00000002     --HOLE-- [fill = 0]
+                  7009ad90    0000004c     ti_power_clock_config.o (.text.Module_clockEnable)
+                  7009addc    00000004     --HOLE-- [fill = 0]
+                  7009ade0    0000004c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskPlaceOnEventList)
+                  7009ae2c    00000004     --HOLE-- [fill = 0]
+                  7009ae30    00000048                                                : queue.obj (.text.prvInitialiseNewQueue)
+                  7009ae78    00000048     libsysbm.a : unlink.c.obj (.text.unlink)
+                  7009aec0    00000048     freertos.am243x.r5f.ti-arm-clang.debug.lib : list.obj (.text.uxListRemove)
+                  7009af08    00000008     --HOLE-- [fill = 0]
+                  7009af10    00000046                                                : TaskP_freertos.obj (.text.TaskP_updateLoad)
+                  7009af56    0000000a     --HOLE-- [fill = 0]
+                  7009af60    00000044                                                : TaskP_freertos.obj (.text.TaskP_updateIdleTaskLoad)
+                  7009afa4    0000000c     --HOLE-- [fill = 0]
+                  7009afb0    00000044                                                : TaskP_freertos.obj (.text.TaskP_updateTotalRunTime)
+                  7009aff4    0000000c     --HOLE-- [fill = 0]
+                  7009b000    00000044                                                : printf.obj (.text._strnlen_s)
+                  7009b044    0000000c     --HOLE-- [fill = 0]
+                  7009b050    00000044                                                : timers.obj (.text.prvSampleTimeNow)
+                  7009b094    0000000c     --HOLE-- [fill = 0]
+                  7009b0a0    00000042                                                : queue.obj (.text.prvCopyDataFromQueue)
+                  7009b0e2    00000002     --HOLE-- [fill = 0]
+                  7009b0e4    00000040     libc.a : memory.c.obj (.text.free_list_insert)
+                  7009b124    0000000c     --HOLE-- [fill = 0]
+                  7009b130    00000040     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvGetNextExpireTime)
+                  7009b170    0000003e     ti_dpl_config.o (.text.Dpl_init)
+                  7009b1ae    00000002     --HOLE-- [fill = 0]
+                  7009b1b0    0000003e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyWaitThread)
+                  7009b1ee    00000002     --HOLE-- [fill = 0]
+                  7009b1f0    0000003c     main.o (.text.SystemState_Get)
+                  7009b22c    00000004     --HOLE-- [fill = 0]
+                  7009b230    0000003c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvResetNextTaskUnblockTime)
+                  7009b26c    00000004     --HOLE-- [fill = 0]
+                  7009b270    0000003a                                                : printf.obj (.text._atoi)
+                  7009b2aa    00000006     --HOLE-- [fill = 0]
+                  7009b2b0    0000003a                                                : tasks.obj (.text.ulTaskGetIdleRunTimeCounter)
+                  7009b2ea    00000006     --HOLE-- [fill = 0]
+                  7009b2f0    0000003a                                                : list.obj (.text.vListInsertEnd)
+                  7009b32a    00000006     --HOLE-- [fill = 0]
+                  7009b330    00000038     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyFlush)
+                  7009b368    00000008     --HOLE-- [fill = 0]
+                  7009b370    00000038     ti_drivers_config.o (.text.System_init)
+                  7009b3a8    00000038     freertos.am243x.r5f.ti-arm-clang.debug.lib : PmuP_armv7r_asm.obj (.text.pmu)
+                  7009b3e0    00000038                                                : tasks.obj (.text.xTaskGetSchedulerState)
+                  7009b418    00000008     --HOLE-- [fill = 0]
+                  7009b420    00000034                                                : TimerP.obj (.text.TimerP_Params_init)
+                  7009b454    00000034     libc.a : memory.c.obj (.text.free_list_remove)
+                  7009b488    00000034     libsysbm.a : lseek.c.obj (.text.lseek)
+                  7009b4bc    00000004     --HOLE-- [fill = 0]
+                  7009b4c0    00000034     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.text.prvReloadTimer)
+                  7009b4f4    00000034     libsysbm.a : write.c.obj (.text.write)
+                  7009b528    00000008     --HOLE-- [fill = 0]
+                  7009b530    00000032     freertos.am243x.r5f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_timerTickIsr)
+                  7009b562    0000000e     --HOLE-- [fill = 0]
+                  7009b570    00000032                                                : port.obj (.text.vApplicationStackOverflowHook)
+                  7009b5a2    0000000e     --HOLE-- [fill = 0]
+                  7009b5b0    00000032                                                : queue.obj (.text.xQueueCreateMutexStatic)
+                  7009b5e2    0000000e     --HOLE-- [fill = 0]
+                  7009b5f0    00000030                                                : port.obj (.text.vPortTimerTickHandler)
+                  7009b620    0000002e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.CSL_secProxyGetMaxMsgSize)
+                  7009b64e    00000002     --HOLE-- [fill = 0]
+                  7009b650    0000002e     main.o (.text.LoggerTask)
+                  7009b67e    00000002     --HOLE-- [fill = 0]
+                  7009b680    0000002e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyReadThread32)
+                  7009b6ae    00000002     --HOLE-- [fill = 0]
+                  7009b6b0    0000002e     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._is_digit)
+                  7009b6de    00000002     --HOLE-- [fill = 0]
+                  7009b6e0    0000002e                                                : queue.obj (.text.prvIsQueueFull)
+                  7009b70e    00000002     --HOLE-- [fill = 0]
+                  7009b710    0000002e                                                : list.obj (.text.vListInitialise)
+                  7009b73e    00000002     --HOLE-- [fill = 0]
+                  7009b740    0000002c                                                : DebugP_log.obj (.text.DebugP_logZoneEnable)
+                  7009b76c    00000004     --HOLE-- [fill = 0]
+                  7009b770    0000002c                                                : TaskP_freertos.obj (.text.TaskP_calcCounterDiff)
+                  7009b79c    00000004     --HOLE-- [fill = 0]
+                  7009b7a0    0000002c                                                : TimerP.obj (.text.TimerP_clearOverflowInt)
+                  7009b7cc    00000004     --HOLE-- [fill = 0]
+                  7009b7d0    0000002c                                                : queue.obj (.text.prvInitialiseMutex)
+                  7009b7fc    00000004     --HOLE-- [fill = 0]
+                  7009b800    0000002c                                                : tasks.obj (.text.ulTaskGetRunTimeCounter)
+                  7009b82c    00000004     --HOLE-- [fill = 0]
+                  7009b830    0000002c                                                : port.obj (.text.vApplicationGetIdleTaskMemory)
+                  7009b85c    00000004     --HOLE-- [fill = 0]
+                  7009b860    0000002c                                                : port.obj (.text.vApplicationGetTimerTaskMemory)
+                  7009b88c    00000004     --HOLE-- [fill = 0]
+                  7009b890    00000028     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyVerifyThread)
+                  7009b8b8    00000008     --HOLE-- [fill = 0]
+                  7009b8c0    00000028     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.prvIdleTask)
+                  7009b8e8    00000008     --HOLE-- [fill = 0]
+                  7009b8f0    00000028                                                : queue.obj (.text.prvIsQueueEmpty)
+                  7009b918    00000008     --HOLE-- [fill = 0]
+                  7009b920    00000028                                                : printf.obj (.text.vprintf_)
+                  7009b948    00000008     --HOLE-- [fill = 0]
+                  7009b950    00000026                                                : queue.obj (.text.prvGetDisinheritPriorityAfterTimeout)
+                  7009b976    0000000a     --HOLE-- [fill = 0]
+                  7009b980    00000026                                                : queue.obj (.text.xQueueCreateMutex)
+                  7009b9a6    0000000a     --HOLE-- [fill = 0]
+                  7009b9b0    00000024     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.CSL_REG32_FEXT_RAW)
+                  7009b9d4    0000000c     --HOLE-- [fill = 0]
+                  7009b9e0    00000024                                                        : soc.obj (.text.SOC_getSelfCpuClk)
+                  7009ba04    00000024     libclang_rt.builtins.a : aeabi_uldivmod.S.obj (.text.__aeabi_uldivmod)
+                  7009ba28    00000008     --HOLE-- [fill = 0]
+                  7009ba30    00000024     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._out_char)
+                  7009ba54    0000000c     --HOLE-- [fill = 0]
+                  7009ba60    00000024                                                : tasks.obj (.text.pvTaskIncrementMutexHeldCount)
+                  7009ba84    0000000c     --HOLE-- [fill = 0]
+                  7009ba90    00000024                                                : tasks.obj (.text.vTaskInternalSetTimeOutState)
+                  7009bab4    0000000c     --HOLE-- [fill = 0]
+                  7009bac0    00000020                                                : ClockP_freertos.obj (.text.ClockP_usecToTicks)
+                  7009bae0    00000020     ti_pinmux_config.o (.text.Pinmux_init)
+                  7009bb00    00000020     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_fmwSecureProxyMap.obj (.text.Sciclient_getRxThreadId)
+                  7009bb20    00000020                                                        : sciclient_fmwSecureProxyMap.obj (.text.Sciclient_getTxThreadId)
+                  7009bb40    00000020     freertos.am243x.r5f.ti-arm-clang.debug.lib : heap_3.obj (.text.vPortFree)
+                  7009bb60    0000001e                                                : timers.obj (.text.prvTimerTask)
+                  7009bb7e    00000002     --HOLE-- [fill = 0]
+                  7009bb80    0000001e                                                : port.obj (.text.xPortStartScheduler)
+                  7009bb9e    00000002     --HOLE-- [fill = 0]
+                  7009bba0    0000001e                                                : tasks.obj (.text.xTaskGetTickCount)
+                  7009bbbe    00000002     --HOLE-- [fill = 0]
+                  7009bbc0    0000001c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : csl_sec_proxy.obj (.text.CSL_secProxyGetDataAddr)
+                  7009bbdc    00000004     --HOLE-- [fill = 0]
+                  7009bbe0    0000001c     freertos.am243x.r5f.ti-arm-clang.debug.lib : heap_3.obj (.text.pvPortMalloc)
+                  7009bbfc    0000001c     libsysbm.a : hostrename.c.obj (.text.strcpy)
+                  7009bc18    0000001c                : hostrename.c.obj (.text.strlen)
+                  7009bc34    0000000c     --HOLE-- [fill = 0]
+                  7009bc40    0000001c     freertos.am243x.r5f.ti-arm-clang.debug.lib : port.obj (.text.vPortYeildFromISR)
+                  7009bc5c    0000001c     libc.a : memcpy32.S.obj (.text:TI_memcpy_small)
+                  7009bc78    00000008     --HOLE-- [fill = 0]
+                  7009bc80    00000018     main.o (.text.ControlTask)
+                  7009bc98    00000008     --HOLE-- [fill = 0]
+                  7009bca0    00000018     main.o (.text.OperatorTask)
+                  7009bcb8    00000008     --HOLE-- [fill = 0]
+                  7009bcc0    00000018     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyThreadStatusReg)
+                  7009bcd8    00000008     --HOLE-- [fill = 0]
+                  7009bce0    00000018     freertos.am243x.r5f.ti-arm-clang.debug.lib : TimerP.obj (.text.TimerP_start)
+                  7009bcf8    00000008     --HOLE-- [fill = 0]
+                  7009bd00    00000018                                                : TimerP.obj (.text.TimerP_stop)
+                  7009bd18    00000018     libc.a : memset32.S.obj (.text:TI_memset_small)
+                  7009bd30    00000016     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_secProxyReadThreadCount)
+                  7009bd46    0000000a     --HOLE-- [fill = 0]
+                  7009bd50    00000014     freertos.am243x.r5f.ti-arm-clang.debug.lib : TimerP.obj (.text.TimerP_isOverflowed)
+                  7009bd64    0000000c     --HOLE-- [fill = 0]
+                  7009bd70    00000014     ti_dpl_config.o (.text.putchar_)
+                  7009bd84    0000000c     --HOLE-- [fill = 0]
+                  7009bd90    00000014     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskGetCurrentTaskHandle)
+                  7009bda4    0000000c     --HOLE-- [fill = 0]
+                  7009bdb0    00000012                                                : TimerP.obj (.text.TimerP_getCount)
+                  7009bdc2    0000000e     --HOLE-- [fill = 0]
+                  7009bdd0    00000012                                                : TimerP.obj (.text.TimerP_getReloadCount)
+                  7009bde2    0000000e     --HOLE-- [fill = 0]
+                  7009bdf0    00000012                                                : port.obj (.text.uiPortGetRunTimeCounterValue)
+                  7009be02    0000000e     --HOLE-- [fill = 0]
+                  7009be10    00000010     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.text.CSL_REG32_WR_RAW)
+                  7009be20    00000010                                                        : sciclient.obj (.text.CSL_REG32_WR_RAW)
+                  7009be30    00000010                                                        : soc.obj (.text.CSL_REG32_WR_RAW)
+                  7009be40    00000010     freertos.am243x.r5f.ti-arm-clang.debug.lib : ClockP_freertos_r5.obj (.text.ClockP_getTimerCount)
+                  7009be50    00000010                                                : ClockP_freertos_r5.obj (.text.ClockP_timerClearOverflowInt)
+                  7009be60    00000010     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memset)
+                  7009be70    00000010     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.text._out_null)
+                  7009be80    00000010     libc.a : fputc.c.obj (.text.putchar)
+                  7009be90    00000010     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskSuspendAll)
+                  7009bea0    0000000e                                                : list.obj (.text.vListInitialiseItem)
+                  7009beae    00000002     --HOLE-- [fill = 0]
+                  7009beb0    0000000e                                                : tasks.obj (.text.vTaskMissedYield)
+                  7009bebe    00000002     --HOLE-- [fill = 0]
+                  7009bec0    0000000c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.CSL_REG32_RD_RAW)
+                  7009becc    00000004     --HOLE-- [fill = 0]
+                  7009bed0    0000000c     ti_power_clock_config.o (.text.PowerClock_init)
+                  7009bedc    00000004     --HOLE-- [fill = 0]
+                  7009bee0    0000000c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.text.Sciclient_getSelfDevIdCore)
+                  7009beec    00000004     --HOLE-- [fill = 0]
+                  7009bef0    0000000c     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.text.uxTaskGetNumberOfTasks)
+                  7009befc    00000004     --HOLE-- [fill = 0]
+                  7009bf00    0000000c     libc.a : strcmp32.S.obj (.text)
+                  7009bf0c    00000004     --HOLE-- [fill = 0]
+                  7009bf10    0000000a     freertos.am243x.r5f.ti-arm-clang.debug.lib : HwiP_armv7r_vim.obj (.text.Hwip_dataAndInstructionBarrier)
+                  7009bf1a    00000006     --HOLE-- [fill = 0]
+                  7009bf20    0000000a                                                : port.obj (.text.prvTaskExitError)
+                  7009bf2a    00000006     --HOLE-- [fill = 0]
+                  7009bf30    0000000a                                                : port.obj (.text.vApplicationIdleHook)
+                  7009bf3a    00000006     --HOLE-- [fill = 0]
+                  7009bf40    00000008     ti_drivers_config.o (.text.Drivers_uartInit)
+                  7009bf48    00000008     --HOLE-- [fill = 0]
+                  7009bf50    00000002     ti_board_config.o (.text.Board_init)
+                  7009bf52    0000000e     --HOLE-- [fill = 0]
+                  7009bf60    00000002     freertos.am243x.r5f.ti-arm-clang.debug.lib : port.obj (.text.vPortConfigTimerForRunTimeStats)
+                  7009bf62    0000000e     --HOLE-- [fill = 0]
+                  7009bf70    00000002                                                : port.obj (.text.vPortValidateInterruptPriority)
+                  7009bf72    0000000e     --HOLE-- [fill = 0]
+
+.rodata    0    7009bf80    000010d0     
+                  7009bf80    00000168     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_fmwSecureProxyMap.obj (.rodata.gSciclientMap)
+                  7009c0e8    00000082     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.rodata.str1.137649048323175546301)
+                  7009c16a    0000006b                                                : queue.obj (.rodata.str1.123140825652187383971)
+                  7009c1d5    00000065                                                : queue.obj (.rodata.str1.43050932447271994091)
+                  7009c23a    00000002     --HOLE-- [fill = 0]
+                  7009c23c    00000064     ti_dpl_config.o (.rodata.cfg)
+                  7009c2a0    00000062     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.rodata.str1.132397994018395249281)
+                  7009c302    0000005f                                                : queue.obj (.rodata.str1.170126797784216311051)
+                  7009c361    0000005d                                                : queue.obj (.rodata.str1.58458118029159305151)
+                  7009c3be    0000005c                                                : ClockP_freertos_r5.obj (.rodata.str1.109071693686364502101)
+                  7009c41a    00000059                                                : queue.obj (.rodata.str1.75607499029670079831)
+                  7009c473    00000005                                                : timers.obj (.rodata.str1.11627322801076839251)
+                  7009c478    00000050                                                : printf.obj (.rodata._ftoa.pow10)
+                  7009c4c8    0000004e                                                : tasks.obj (.rodata.str1.111313215854427767271)
+                  7009c516    0000003f                                                : port.obj (.rodata.str1.115627848329917929421)
+                  7009c555    0000003e                                                : tasks.obj (.rodata.str1.32253791240844611361)
+                  7009c593    0000003e                                                : TimerP.obj (.rodata.str1.85880727545553950431)
+                  7009c5d1    00000037                                                : SemaphoreP_freertos.obj (.rodata.str1.171726719314418516211)
+                  7009c608    00000034                                                : TimerP.obj (.rodata.str1.166999332534002340151)
+                  7009c63c    00000031                                                : timers.obj (.rodata.str1.20297490311314218831)
+                  7009c66d    00000031                                                : tasks.obj (.rodata.str1.71889741159697640461)
+                  7009c69e    00000030                                                : queue.obj (.rodata.str1.60791355029223137581)
+                  7009c6ce    0000002e                                                : queue.obj (.rodata.str1.179517608454727629511)
+                  7009c6fc    0000002e                                                : queue.obj (.rodata.str1.67770743401422131441)
+                  7009c72a    0000002a                                                : DebugP_log.obj (.rodata.str1.63407346445810265131)
+                  7009c754    00000029                                                : tasks.obj (.rodata.str1.29974121719320451731)
+                  7009c77d    00000028                                                : tasks.obj (.rodata.str1.159604755224836157001)
+                  7009c7a5    00000027                                                : ClockP_freertos_r5.obj (.rodata.str1.129955734172037491)
+                  7009c7cc    00000027                                                : tasks.obj (.rodata.str1.131123559246004923351)
+                  7009c7f3    00000027                                                : queue.obj (.rodata.str1.139338555763625381041)
+                  7009c81a    00000027                                                : tasks.obj (.rodata.str1.142071868012717652481)
+                  7009c841    00000027                                                : tasks.obj (.rodata.str1.83285369165491693711)
+                  7009c868    00000026                                                : tasks.obj (.rodata.str1.44444481466671537481)
+                  7009c88e    00000026     main.o (.rodata.str1.58265674741439123291)
+                  7009c8b4    00000025     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.rodata.str1.112741239162889455061)
+                  7009c8d9    00000025                                                : tasks.obj (.rodata.str1.14933790786485404071)
+                  7009c8fe    00000024     main.o (.rodata.str1.157592557656998809351)
+                  7009c922    00000024     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.rodata.str1.37787820347145052421)
+                  7009c946    00000023                                                : ClockP_freertos_r5.obj (.rodata.str1.94142744842993616931)
+                  7009c969    00000022                                                : tasks.obj (.rodata.str1.12399780039299612721)
+                  7009c98b    00000022                                                : tasks.obj (.rodata.str1.58137536736477334161)
+                  7009c9ad    00000021                                                : tasks.obj (.rodata.str1.107162132768420236451)
+                  7009c9ce    00000021                                                : ClockP_freertos_r5.obj (.rodata.str1.166495208481508753361)
+                  7009c9ef    00000021                                                : SemaphoreP_freertos.obj (.rodata.str1.69983156232078717631)
+                  7009ca10    00000020                                                : tasks.obj (.rodata.str1.29265363550483472591)
+                  7009ca30    0000001f                                                : ClockP_freertos_r5.obj (.rodata.str1.65549703610532059671)
+                  7009ca4f    0000001f                                                : TimerP.obj (.rodata.str1.84187205256276124901)
+                  7009ca6e    0000001f     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.rodata.str1.8766716544198881371)
+                  7009ca8d    0000001e     freertos.am243x.r5f.ti-arm-clang.debug.lib : port.obj (.rodata.str1.146283244776480755631)
+                  7009caab    0000001e                                                : tasks.obj (.rodata.str1.58659538414164567531)
+                  7009cac9    0000001e                                                : TimerP.obj (.rodata.str1.65674411473255298071)
+                  7009cae7    0000001e                                                : tasks.obj (.rodata.str1.95819478414123879521)
+                  7009cb05    0000001d                                                : TimerP.obj (.rodata.str1.103557431179381300191)
+                  7009cb22    0000001d     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.rodata.str1.120689506288457627221)
+                  7009cb3f    0000001d     main.o (.rodata.str1.181369900268917052751)
+                  7009cb5c    0000001c     freertos.am243x.r5f.ti-arm-clang.debug.lib : ClockP_freertos_r5.obj (.rodata.str1.14261441338949398511)
+                  7009cb78    0000001b                                                : tasks.obj (.rodata.str1.168300982387511549531)
+                  7009cb93    0000001b                                                : timers.obj (.rodata.str1.99086648710207845411)
+                  7009cbae    0000001a                                                : tasks.obj (.rodata.str1.103084920117953691031)
+                  7009cbc8    0000001a                                                : queue.obj (.rodata.str1.149168108721307258161)
+                  7009cbe2    0000001a                                                : queue.obj (.rodata.str1.20953744369355439261)
+                  7009cbfc    0000001a                                                : SemaphoreP_freertos.obj (.rodata.str1.5760948995003935071)
+                  7009cc16    0000001a                                                : TimerP.obj (.rodata.str1.67301249452517051031)
+                  7009cc30    0000001a     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.rodata.str1.75463720872412613921)
+                  7009cc4a    0000001a     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.rodata.str1.85394733047665556581)
+                  7009cc64    00000019                                                : queue.obj (.rodata.str1.103962998470689003211)
+                  7009cc7d    00000019                                                : TimerP.obj (.rodata.str1.104919573595969812141)
+                  7009cc96    00000019                                                : tasks.obj (.rodata.str1.127342604721525652721)
+                  7009ccaf    00000019                                                : timers.obj (.rodata.str1.2718241268077398111)
+                  7009ccc8    00000019                                                : queue.obj (.rodata.str1.97021145778702360121)
+                  7009cce1    00000018                                                : tasks.obj (.rodata.str1.122258002219153657121)
+                  7009ccf9    00000018                                                : tasks.obj (.rodata.str1.139260871762092880211)
+                  7009cd11    00000018                                                : queue.obj (.rodata.str1.27444947314037656801)
+                  7009cd29    00000018                                                : queue.obj (.rodata.str1.64428171472281206441)
+                  7009cd41    00000018                                                : tasks.obj (.rodata.str1.72399441696237106001)
+                  7009cd59    00000017                                                : timers.obj (.rodata.str1.63463827516040707581)
+                  7009cd70    00000017                                                : queue.obj (.rodata.str1.77868802177933406171)
+                  7009cd87    00000016                                                : tasks.obj (.rodata.str1.108922775366528259401)
+                  7009cd9d    00000016                                                : timers.obj (.rodata.str1.116045675968004016621)
+                  7009cdb3    00000016                                                : tasks.obj (.rodata.str1.152013661146908029191)
+                  7009cdc9    00000015                                                : tasks.obj (.rodata.str1.122143796497082133731)
+                  7009cdde    00000015                                                : queue.obj (.rodata.str1.167062457882711828981)
+                  7009cdf3    00000015                                                : tasks.obj (.rodata.str1.27146336988321779841)
+                  7009ce08    00000014                                                : queue.obj (.rodata.str1.119949404098181793951)
+                  7009ce1c    00000014                                                : queue.obj (.rodata.str1.121822891122436899421)
+                  7009ce30    00000014                                                : queue.obj (.rodata.str1.153683148817259847041)
+                  7009ce44    00000014                                                : tasks.obj (.rodata.str1.17842959223593751111)
+                  7009ce58    00000014                                                : timers.obj (.rodata.str1.31477399572034074731)
+                  7009ce6c    00000014                                                : queue.obj (.rodata.str1.41771179993432422851)
+                  7009ce80    00000014                                                : tasks.obj (.rodata.str1.60932568324173082581)
+                  7009ce94    00000014                                                : queue.obj (.rodata.str1.72789097614245807581)
+                  7009cea8    00000013                                                : tasks.obj (.rodata.str1.100767114394296808221)
+                  7009cebb    00000013                                                : queue.obj (.rodata.str1.115082780649982329631)
+                  7009cece    00000013                                                : tasks.obj (.rodata.str1.25559020318294304641)
+                  7009cee1    00000013                                                : tasks.obj (.rodata.str1.25569096774088881991)
+                  7009cef4    00000013                                                : queue.obj (.rodata.str1.61055362411882107491)
+                  7009cf07    00000013     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : uart_v0.obj (.rodata.str1.9980655952161290391)
+                  7009cf1a    00000012     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.rodata.str1.127102945092012371791)
+                  7009cf2c    00000012                                                : queue.obj (.rodata.str1.169649601354900485701)
+                  7009cf3e    00000012     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : uart_v0.obj (.rodata.str1.171120843061886446841)
+                  7009cf50    00000012     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.rodata.str1.174843066090803341621)
+                  7009cf62    0000000f                                                : tasks.obj (.rodata.str1.45377731662364936421)
+                  7009cf71    0000000e     main.o (.rodata.str1.148521876234936178261)
+                  7009cf7f    0000000e     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.rodata.str1.160258186232093442491)
+                  7009cf8d    0000000e     freertos.am243x.r5f.ti-arm-clang.debug.lib : queue.obj (.rodata.str1.96349018587569041051)
+                  7009cf9b    0000000d                                                : TimerP.obj (.rodata.str1.50982475055005907721)
+                  7009cfa8    0000000d                                                : tasks.obj (.rodata.str1.61072856105055994111)
+                  7009cfb5    0000000d                                                : TimerP.obj (.rodata.str1.67133552291546188581)
+                  7009cfc2    0000000c                                                : ClockP_freertos_r5.obj (.rodata.str1.164975453057882532701)
+                  7009cfce    0000000c                                                : SemaphoreP_freertos.obj (.rodata.str1.167304183249979601931)
+                  7009cfda    0000000c                                                : tasks.obj (.rodata.str1.6881563133726868771)
+                  7009cfe6    0000000b                                                : tasks.obj (.rodata.str1.102718507987699468641)
+                  7009cff1    0000000a     main.o (.rodata.str1.128962870563899395191)
+                  7009cffb    0000000a     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : uart_v0.obj (.rodata.str1.98976386761529848021)
+                  7009d005    00000009     main.o (.rodata.str1.164552152177587026401)
+                  7009d00e    00000008     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.rodata.str1.134531306864606050401)
+                  7009d016    00000008     main.o (.rodata.str1.30235616187663446621)
+                  7009d01e    00000007     main.o (.rodata.str1.182731374899196392841)
+                  7009d025    00000005     freertos.am243x.r5f.ti-arm-clang.debug.lib : printf.obj (.rodata.str1.151484087163515405901)
+                  7009d02a    00000005                                                : printf.obj (.rodata.str1.164587632053677364411)
+                  7009d02f    00000005     main.o (.rodata.str1.19056501162899007461)
+                  7009d034    00000005     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.rodata.str1.79104578423292563391)
+                  7009d039    00000003     --HOLE-- [fill = 0]
+                  7009d03c    00000004                                                : CacheP_armv7r.obj (.rodata.gCacheL1dCacheLineSize)
+                  7009d040    00000004                                                : CacheP_armv7r.obj (.rodata.gCacheL1pCacheLineSize)
+                  7009d044    00000004                                                : printf.obj (.rodata.str1.4164374612482224351)
+                  7009d048    00000004                                                : printf.obj (.rodata.str1.58978556562436396621)
+                  7009d04c    00000004                                                : tasks.obj (.rodata.uxTopUsedPriority)
+
+.text.hwi 
+*          0    7009d050    00000e30     
+                  7009d050    000005be     freertos.am243x.r5f.ti-arm-clang.debug.lib : HwiP_armv7r_vim.obj (.text.hwi)
+                  7009d60e    00000002     --HOLE-- [fill = 0]
+                  7009d610    0000050a                                                : HwiP_armv7r_handlers_freertos.obj (.text.hwi)
+                  7009db1a    00000002     --HOLE-- [fill = 0]
+                  7009db1c    000001ec                                                : portASM.obj (.text.hwi)
+                  7009dd08    00000104                                                : HwiP_armv7r_handlers_freertos_asm.obj (.text.hwi)
+                  7009de0c    00000070                                                : HwiP_armv7r_asm.obj (.text.hwi)
+                  7009de7c    00000004     --HOLE-- [fill = 0]
+
+.text.cache 
+*          0    7009de80    000004a0     
+                  7009de80    00000340     freertos.am243x.r5f.ti-arm-clang.debug.lib : CacheP_armv7r_asm.obj (.text.cache)
+                  7009e1c0    00000158                                                : CacheP_armv7r.obj (.text.cache)
+                  7009e318    00000008     --HOLE-- [fill = 0]
+
+.text.mpu 
+*          0    7009e320    000003c0     
+                  7009e320    00000340     freertos.am243x.r5f.ti-arm-clang.debug.lib : MpuP_armv7r.obj (.text.mpu)
+                  7009e660    00000078                                                : MpuP_armv7r_asm.obj (.text.mpu)
+                  7009e6d8    00000008     --HOLE-- [fill = 0]
+
+.text.boot 
+*          0    7009e6e0    000001c0     
+                  7009e6e0    00000144     freertos.am243x.r5f.ti-arm-clang.debug.lib : boot_armv7r_asm.obj (.text.boot)
+                  7009e824    0000000c     --HOLE-- [fill = 0]
+                  7009e830    00000024                                                : DebugP_log.obj (.text.boot)
+                  7009e854    0000000c     --HOLE-- [fill = 0]
+                  7009e860    00000024                                                : boot_armv7r.obj (.text.boot)
+                  7009e884    0000000c     --HOLE-- [fill = 0]
+                  7009e890    0000000c     ti_dpl_config.o (.text.boot)
+                  7009e89c    00000004     --HOLE-- [fill = 0]
+
+.text:abort 
+*          0    7009e8a0    00000008     
+                  7009e8a0    00000008     libc.a : exit.c.obj (.text:abort)
+
+.data      0    7009e8a8    00000438     
+                  7009e8a8    000000f0     libc.a : defs.c.obj (.data._ftable)
+                  7009e998    0000009c     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : pinmux.obj (.data.gPinmuxDrvObj)
+                  7009ea34    0000009c                                                        : uart_v0.obj (.data.gUartDrvObj)
+                  7009ead0    00000078     libsysbm.a : host_device.c.obj (.data._device)
+                  7009eb48    00000050                : host_device.c.obj (.data._stream)
+                  7009eb98    00000020     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient_soc_priv.obj (.data.gSciclientSecProxyCfg)
+                  7009ebb8    00000020     ti_power_clock_config.o (.data.gSocModulesClockFrequency)
+                  7009ebd8    00000018     ti_dpl_config.o (.data.gClockConfig)
+                  7009ebf0    00000018     ti_pinmux_config.o (.data.gPinMuxMainDomainCfg)
+                  7009ec08    00000018     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.data.gSciclientHandle)
+                  7009ec20    0000000c     freertos.am243x.r5f.ti-arm-clang.debug.lib : AddrTranslateP.obj (.data.gAddrTranslateConfig)
+                  7009ec2c    00000008     libc.a : exit.c.obj (.data..L_MergedGlobals)
+                  7009ec34    00000008     ti_pinmux_config.o (.data.gPinMuxMcuDomainCfg)
+                  7009ec3c    00000008     ti_power_clock_config.o (.data.gSocModules)
+                  7009ec44    00000008     ti_drivers_config.o (.data.gUartAttrs)
+                  7009ec4c    00000008     ti_drivers_config.o (.data.gUartConfig)
+                  7009ec54    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : tasks.obj (.data.FreeRTOS_errno)
+                  7009ec58    00000008                                                : PmuP_armv7r.obj (.data.pmu)
+                  7009ec60    00000008                                                : TaskP_freertos.obj (.data.vApplicationLoadHook.lastUpdateTime)
+                  7009ec68    00000004     libc.a : defs.c.obj (.data.__TI_ft_end)
+                  7009ec6c    00000004            : _lock.c.obj (.data._lock)
+                  7009ec70    00000004            : _lock.c.obj (.data._unlock)
+                  7009ec74    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : DebugP_freertos.obj (.data.gDebugLogIsInitDone)
+                  7009ec78    00000004                                                : DebugP_log.obj (.data.gDebugLogZone)
+                  7009ec7c    00000004     ti_dpl_config.o (.data.gHwiConfig)
+                  7009ec80    00000004     ti_drivers_config.o (.data.gUartConfigNum)
+                  7009ec84    00000004     freertos.am243x.r5f.ti-arm-clang.debug.lib : timers.obj (.data.prvSampleTimeNow.xLastTime)
+                  7009ec88    00000004                                                : tasks.obj (.data.pxCurrentTCB)
+                  7009ec8c    00000004                                                : port.obj (.data.ulPortInterruptNesting)
+                  7009ec90    00000004                                                : port.obj (.data.ulPortSchedularRunning)
+                  7009ec94    00000004                                                : port.obj (.data.ulPortTaskHasFPUContext)
+                  7009ec98    00000004                                                : port.obj (.data.ulPortYieldRequired)
+                  7009ec9c    00000004                                                : tasks.obj (.data.ulTaskSwitchedInTime)
+                  7009eca0    00000004                                                : tasks.obj (.data.ulTotalRunTime)
+                  7009eca4    00000004                                                : tasks.obj (.data.uxCurrentNumberOfTasks)
+                  7009eca8    00000004                                                : tasks.obj (.data.uxDeletedTasksWaitingCleanUp)
+                  7009ecac    00000004                                                : tasks.obj (.data.uxSchedulerSuspended)
+                  7009ecb0    00000004                                                : tasks.obj (.data.uxTaskNumber)
+                  7009ecb4    00000004                                                : tasks.obj (.data.uxTopReadyPriority)
+                  7009ecb8    00000004                                                : tasks.obj (.data.xNextTaskUnblockTime)
+                  7009ecbc    00000004                                                : tasks.obj (.data.xNumOfOverflows)
+                  7009ecc0    00000004                                                : tasks.obj (.data.xPendedTicks)
+                  7009ecc4    00000004                                                : tasks.obj (.data.xSchedulerRunning)
+                  7009ecc8    00000004                                                : tasks.obj (.data.xTickCount)
+                  7009eccc    00000004                                                : timers.obj (.data.xTimerQueue)
+                  7009ecd0    00000004                                                : timers.obj (.data.xTimerTaskHandle)
+                  7009ecd4    00000004                                                : tasks.obj (.data.xYieldPendings)
+                  7009ecd8    00000001     drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib : sciclient.obj (.data.gSecHeaderSizeWords)
+                  7009ecd9    00000001     main.o (.data.system_state)
+                  7009ecda    00000002     --HOLE-- [fill = 0]
+                  7009ecdc    00000001     libc.a : memory.c.obj (.data.memory_is_initialized)
+                  7009ecdd    00000003     --HOLE-- [fill = 0]
+
+.irqstack 
+*          0    7009ece0    00000100     UNINITIALIZED
+                  7009ece0    00000100     --HOLE--
+
+.fiqstack 
+*          0    7009ede0    00000100     UNINITIALIZED
+                  7009ede0    00000100     --HOLE--
+
+.svcstack 
+*          0    7009eee0    00001000     UNINITIALIZED
+                  7009eee0    00001000     --HOLE--
+
+.abortstack 
+*          0    7009fee0    00000100     UNINITIALIZED
+                  7009fee0    00000100     --HOLE--
+
+.undefinedstack 
+*          0    7009ffe0    00000100     UNINITIALIZED
+                  7009ffe0    00000100     --HOLE--
+
+.init_array 
+*          0    70080000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                                  code    ro data   rw data
+       ------                                  ----    -------   -------
+    .\
+       main.o                                  582     156       16545  
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  582     156       16545  
+                                                                        
+    .\syscfg\
+       ti_drivers_config.o                     64      0         860    
+       ti_power_clock_config.o                 242     0         40     
+       ti_dpl_config.o                         94      100       28     
+       ti_pinmux_config.o                      32      0         32     
+       ti_board_config.o                       2       0         0      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  434     100       960    
+                                                                        
+    C:/ti/mcu_plus_sdk_am243x_11_01_00_19/source/drivers/lib/drivers.am243x.r5f.ti-arm-clang.freertos.debug.lib
+       sciclient.obj                           2294    0         25     
+       sciclient_pm.obj                        1990    0         0      
+       soc.obj                                 1358    0         0      
+       pinmux.obj                              668     100       156    
+       sciclient_fmwSecureProxyMap.obj         64      360       0      
+       uart_v0.obj                             176     47        156    
+       sciclient_soc_priv.obj                  242     0         32     
+       csl_sec_proxy.obj                       28      0         0      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  6820    507       369    
+                                                                        
+    C:/ti/mcu_plus_sdk_am243x_11_01_00_19/source/kernel/freertos/lib/freertos.am243x.r5f.ti-arm-clang.debug.lib
+       tasks.obj                               6910    1258      812    
+       printf.obj                              6936    98        0      
+       port.obj                                582     93        5440   
+       queue.obj                               4220    1181      256    
+       HwiP_armv7r_vim.obj                     1480    0         2060   
+       timers.obj                              1388    179       396    
+       HwiP_armv7r_handlers_freertos.obj       1290    0         4      
+       TimerP.obj                              834     281       0      
+       CacheP_armv7r_asm.obj                   832     0         0      
+       MpuP_armv7r.obj                         832     0         0      
+       ClockP_freertos_r5.obj                  422     270       0      
+       TaskP_freertos.obj                      428     0         168    
+       SemaphoreP_freertos.obj                 338     126       80     
+       portASM.obj                             492     0         0      
+       CacheP_armv7r.obj                       344     8         0      
+       boot_armv7r_asm.obj                     324     0         0      
+       ClockP_freertos.obj                     284     0         24     
+       DebugP_freertos.obj                     146     0         156    
+       list.obj                                296     0         0      
+       HwiP_armv7r_handlers_freertos_asm.obj   260     0         0      
+       DebugP_log.obj                          204     42        4      
+       AddrTranslateP.obj                      234     0         12     
+       PmuP_armv7r.obj                         186     0         8      
+       MpuP_armv7r_asm.obj                     120     0         0      
+       HwiP_armv7r_asm.obj                     112     0         0      
+       HwiP_armv7r_vectors_freertos_asm.obj    64      0         0      
+       heap_3.obj                              60      0         0      
+       PmuP_armv7r_asm.obj                     56      0         0      
+       boot_armv7r.obj                         36      0         0      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  29710   3536      9420   
+                                                                        
+    C:\ti\ti_cgt_arm_llvm_4.0.1.LTS\lib\armv7r-ti-none-eabihf/c/libc.a
+       memory.c.obj                            1136    0         5      
+       strcmp32.S.obj                          924     0         0      
+       defs.c.obj                              0       0         404    
+       setvbuf.c.obj                           324     0         0      
+       getdevice.c.obj                         284     0         0      
+       fputc.c.obj                             256     0         0      
+       fseek.c.obj                             184     0         0      
+       fclose.c.obj                            176     0         0      
+       _io_perm.c.obj                          156     0         0      
+       fflush.c.obj                            136     0         0      
+       exit.c.obj                              92      0         8      
+       fopen.c.obj                             88      0         0      
+       autoinit.c.obj                          84      0         0      
+       memcpy32.S.obj                          28      0         0      
+       memset32.S.obj                          24      0         0      
+       _lock.c.obj                             4       0         8      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  3896    0         425    
+                                                                        
+    C:\ti\ti_cgt_arm_llvm_4.0.1.LTS\lib\armv7r-ti-none-eabihf/c/libsysbm.a
+       trgmsg.c.obj                            176     0         288    
+       hostrename.c.obj                        216     0         0      
+       host_device.c.obj                       0       0         200    
+       hostopen.c.obj                          148     0         8      
+       hostlseek.c.obj                         152     0         0      
+       close.c.obj                             140     0         0      
+       hostread.c.obj                          132     0         0      
+       hostwrite.c.obj                         132     0         0      
+       hostunlink.c.obj                        108     0         0      
+       hostclose.c.obj                         96      0         0      
+       unlink.c.obj                            72      0         0      
+       lseek.c.obj                             52      0         0      
+       write.c.obj                             52      0         0      
+       remove.c.obj                            4       0         0      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  1480    0         496    
+                                                                        
+    C:\ti\ti_cgt_arm_llvm_4.0.1.LTS\lib\armv7r-ti-none-eabihf/libclang_rt.builtins.a
+       udivmoddi4.S.obj                        280     0         0      
+       aeabi_uldivmod.S.obj                    36      0         0      
+       aeabi_memset.S.obj                      28      0         0      
+       aeabi_div0.c.obj                        4       0         0      
+       aeabi_memcpy.S.obj                      4       0         0      
+    +--+---------------------------------------+-------+---------+---------+
+       Total:                                  352     0         0      
+                                                                        
+       Heap:                                   0       0         32768  
+       Stack:                                  0       0         16384  
+    +--+---------------------------------------+-------+---------+---------+
+       Grand Total:                            43274   4299      77367  
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                                 
+-------   ----                                 
+70097ed1  AddrTranslateP_getLocalAddr          
+7009bf51  Board_init                           
+7009e8a0  C$$EXIT                              
+7009aab8  C$$IO$$                              
+7009bbc1  CSL_secProxyGetDataAddr              
+7009e190  CacheP_configForceWrThru             
+7009e251  CacheP_disable                       
+7009de80  CacheP_disableL1d                    
+7009dea8  CacheP_disableL1p                    
+7009e2a1  CacheP_enable                        
+7009dec0  CacheP_enableL1d                     
+7009ded8  CacheP_enableL1p                     
+7009e184  CacheP_getCacheLevelInfo             
+7009e14c  CacheP_getEnabled                    
+7009e1c1  CacheP_init                          
+7009e2e1  CacheP_inv                           
+7009def0  CacheP_invL1d                        
+7009df64  CacheP_invL1dAll                     
+7009df28  CacheP_invL1p                        
+7009df6c  CacheP_invL1pAll                     
+7009e1b0  CacheP_setDLFO                       
+7009df74  CacheP_wb                            
+7009dfec  CacheP_wbAll                         
+7009dfb0  CacheP_wbInv                         
+7009e094  CacheP_wbInvAll                      
+7009e0ac  CacheP_wbInvAllAsm                   
+70098401  ClockP_getTimeUsec                   
+7009be41  ClockP_getTimerCount                 
+70096271  ClockP_init                          
+7009be51  ClockP_timerClearOverflowInt         
+7009b531  ClockP_timerTickIsr                  
+7009bac1  ClockP_usecToTicks                   
+7009bc81  ControlTask                          
+700988b1  CycleCounterP_enableUserAccess       
+7009b3a8  CycleCounterP_getCount32             
+70098801  CycleCounterP_init                   
+70098871  CycleCounterP_nsToTicks              
+70098821  CycleCounterP_reset                  
+7009b741  DebugP_logZoneEnable                 
+7009b171  Dpl_init                             
+7009bf41  Drivers_uartInit                     
+7009ec54  FreeRTOS_errno                       
+7009ddd0  GET_ADFSR                            
+7009dde8  GET_AIFSR                            
+7009ddd8  GET_DFAR                             
+7009ddc8  GET_DFSR                             
+7009ddf0  GET_IFAR                             
+7009dde0  GET_IFSR                             
+7009ddf8  GET_SPSR                             
+7009a834  HOSTclose                            
+700995dc  HOSTlseek                            
+70099718  HOSTopen                             
+7009a058  HOSTread                             
+70098f94  HOSTrename                           
+7009a450  HOSTunlink                           
+7009a0dc  HOSTwrite                            
+7009d1a1  HwiP_Params_init                     
+7009d121  HwiP_clearInt                        
+7009d1d1  HwiP_construct                       
+7009dd08  HwiP_data_abort_handler              
+7009da21  HwiP_data_abort_handler_c            
+7009d3c1  HwiP_destruct                        
+7009de0c  HwiP_disable                         
+7009de1c  HwiP_disableFIQ                      
+7009d091  HwiP_disableInt                      
+7009de64  HwiP_disableVIC                      
+7009de2c  HwiP_enable                          
+7009de3c  HwiP_enableFIQ                       
+7009d051  HwiP_enableInt                       
+7009de54  HwiP_enableVIC                       
+7009d751  HwiP_fiq_handler                     
+7009de74  HwiP_getCPSR                         
+7009d5e1  HwiP_inISR                           
+7009d431  HwiP_init                            
+7009dbc4  HwiP_irq_handler                     
+7009d611  HwiP_irq_handler_c                   
+7009d161  HwiP_post                            
+7009dd4c  HwiP_prefetch_abort_handler          
+7009d941  HwiP_prefetch_abort_handler_c        
+7009d8c1  HwiP_reserved_handler                
+7009de4c  HwiP_restore                         
+7009d0f1  HwiP_restoreInt                      
+7009db54  HwiP_svc_handler                     
+7009dd98  HwiP_undefined_handler               
+7009d901  HwiP_undefined_handler_c             
+7009dae1  HwiP_user_data_abort_handler_c       
+7009d9e1  HwiP_user_prefetch_abort_handler_c   
+7009d921  HwiP_user_undefined_handler_c        
+7009b651  LoggerTask                           
+7009ad91  Module_clockEnable                   
+70099361  Module_clockSetFrequency             
+7009e381  MpuP_RegionAttrs_init                
+7009e451  MpuP_disable                         
+7009e660  MpuP_disableAsm                      
+7009e678  MpuP_disableBRAsm                    
+7009e491  MpuP_enable                          
+7009e688  MpuP_enableAsm                       
+7009e6a0  MpuP_enableBRAsm                     
+7009e321  MpuP_getAttrs                        
+7009e4e1  MpuP_init                            
+7009e441  MpuP_isEnable                        
+7009e6b0  MpuP_isEnableAsm                     
+7009e581  MpuP_isUserAuthorizedToAccessMemory  
+7009e3b1  MpuP_setRegion                       
+7009e6c4  MpuP_setRegionAsm                    
+7009bca1  OperatorTask                         
+700969a1  Pinmux_config                        
+7009bae1  Pinmux_init                          
+7009a611  Pinmux_lockMMR                       
+70098181  Pinmux_unlockMMR                     
+7009b3d0  PmuP_clearOverflowStatus             
+7009b3c0  PmuP_disableCounters                 
+7009b3b8  PmuP_enableCounters                  
+7009b3c8  PmuP_getOverflowStatus               
+7009b3d8  PmuP_setUserEnable                   
+7009b3b0  PmuP_setup                           
+7009bed1  PowerClock_init                      
+70099eb1  SOC_controlModuleLockMMR             
+70099401  SOC_controlModuleUnlockMMR           
+7009b9e1  SOC_getSelfCpuClk                    
+70099851  SOC_moduleClockEnable                
+700956c1  SOC_moduleSetClockFrequency          
+70095881  SOC_moduleSetClockFrequencyWithParent
+70099041  Sciclient_getContext                 
+70098261  Sciclient_getCurrentContext          
+7009ac21  Sciclient_getDevId                   
+7009bb01  Sciclient_getRxThreadId              
+7009bee1  Sciclient_getSelfDevIdCore           
+7009bb21  Sciclient_getTxThreadId              
+70099681  Sciclient_init                       
+70099181  Sciclient_pmGetModuleClkFreq         
+70098da1  Sciclient_pmGetModuleClkNumParent    
+70099221  Sciclient_pmGetModuleClkParent       
+70099be1  Sciclient_pmGetModuleState           
+70099a31  Sciclient_pmModuleClkRequest         
+700994a1  Sciclient_pmModuleGetClkStatus       
+70096571  Sciclient_pmQueryModuleClkFreq       
+70096d91  Sciclient_pmSetModuleClkFreq         
+70099541  Sciclient_pmSetModuleClkParent       
+7009a8a1  Sciclient_pmSetModuleRst             
+700998f1  Sciclient_pmSetModuleState           
+70094291  Sciclient_service                    
+7009a371  SemaphoreP_constructMutex            
+7009a161  SemaphoreP_pend                      
+7009a7d1  SemaphoreP_post                      
+7009b371  System_init                          
+7009bc5c  TI_memcpy_small                      
+7009bd18  TI_memset_small                      
+7009ad41  TaskP_loadUpdateAll                  
+7009b421  TimerP_Params_init                   
+7009b7a1  TimerP_clearOverflowInt              
+7009bdb1  TimerP_getCount                      
+7009bdd1  TimerP_getReloadCount                
+7009bd51  TimerP_isOverflowed                  
+70094561  TimerP_setup                         
+7009bce1  TimerP_start                         
+7009bd01  TimerP_stop                          
+70098a31  UART_init                            
+700861d0  _CIOBUF_                             
+7009a1f1  _DebugP_assert                       
+7009e831  _DebugP_assertNoLog                  
+70099991  _DebugP_logZone                      
+7009ffe0  __ABORT_STACK_END                    
+00000100  __ABORT_STACK_SIZE                   
+7009fee0  __ABORT_STACK_START                  
+70086a20  __BSS_END                            
+70080000  __BSS_START                          
+700861d0  __CIOBUF_                            
+7009eee0  __FIQ_STACK_END                      
+00000100  __FIQ_STACK_SIZE                     
+7009ede0  __FIQ_STACK_START                    
+7009ede0  __IRQ_STACK_END                      
+00000100  __IRQ_STACK_SIZE                     
+7009ece0  __IRQ_STACK_START                    
+70092a20  __STACK_END                          
+00004000  __STACK_SIZE                         
+7009fee0  __SVC_STACK_END                      
+00001000  __SVC_STACK_SIZE                     
+7009eee0  __SVC_STACK_START                    
+00008000  __SYSMEM_SIZE                        
+00000000  __TI_ATRegion0_region_sz             
+00000000  __TI_ATRegion0_src_addr              
+00000000  __TI_ATRegion0_trg_addr              
+00000000  __TI_ATRegion1_region_sz             
+00000000  __TI_ATRegion1_src_addr              
+00000000  __TI_ATRegion1_trg_addr              
+00000000  __TI_ATRegion2_region_sz             
+00000000  __TI_ATRegion2_src_addr              
+00000000  __TI_ATRegion2_trg_addr              
+UNDEFED   __TI_CINIT_Base                      
+UNDEFED   __TI_CINIT_Limit                     
+UNDEFED   __TI_Handler_Table_Base              
+UNDEFED   __TI_Handler_Table_Limit             
+7009abc4  __TI_auto_init_nobinit_nopinit       
+7009a9bc  __TI_cleanup                         
+7009ec2c  __TI_cleanup_ptr                     
+70098ae0  __TI_closefile                       
+70099e1c  __TI_doflush                         
+7009ec30  __TI_dtors_ptr                       
+7009ec68  __TI_ft_end                          
+ffffffff  __TI_pprof_out_hndl                  
+ffffffff  __TI_prof_data_size                  
+ffffffff  __TI_prof_data_start                 
+7009aa14  __TI_readmsg                         
+00000000  __TI_static_base__                   
+700864f0  __TI_tmpnams                         
+7009aa6c  __TI_writemsg                        
+700992bc  __TI_wrt_ok                          
+700a00e0  __UNDEFINED_STACK_END                
+00000100  __UNDEFINED_STACK_SIZE               
+7009ffe0  __UNDEFINED_STACK_START              
+700947dc  __aeabi_ldiv0                        
+70093454  __aeabi_memclr                       
+70093454  __aeabi_memclr4                      
+70093454  __aeabi_memclr8                      
+70094a48  __aeabi_memcpy                       
+70094a48  __aeabi_memcpy4                      
+70094a48  __aeabi_memcpy8                      
+7009be60  __aeabi_memset                       
+7009be60  __aeabi_memset4                      
+7009be60  __aeabi_memset8                      
+7009ba04  __aeabi_uldivmod                     
+ffffffff  __binit__                            
+7009e891  __mpu_init                           
+7008ea20  __stack                              
+70097798  __udivmoddi4                         
+7009e704  _c_int00                             
+7009e6e0  _c_int00_sbl                         
+7009ead0  _device                              
+7009e8a8  _ftable                              
+7009ec6c  _lock                                
+70094a4c  _nop                                 
+7009eb48  _stream                              
+70086a20  _sys_memory                          
+UNDEFED   _system_post_cinit                   
+7009e861  _system_pre_init                     
+7009ec70  _unlock                              
+00000000  _vectors                             
+7009e8a0  abort                                
+70095bdc  aligned_alloc                        
+ffffffff  binit                                
+70099c6c  close                                
+7009aac4  exit                                 
+7009ab18  finddevice                           
+70097ce4  fputc                                
+70095a34  free                                 
+700988c1  freertos_main                        
+70094cac  fseek                                
+70098974  fseeko                               
+7009ec20  gAddrTranslateConfig                 
+7009c23c  gCacheConfig                         
+7009d03c  gCacheL1dCacheLineSize               
+7009d040  gCacheL1pCacheLineSize               
+7009ebd8  gClockConfig                         
+70086930  gClockCtrl                           
+7009ec78  gDebugLogZone                        
+7009ec7c  gHwiConfig                           
+70085000  gHwiCtrl                             
+70086a00  gMainTask                            
+700867f8  gMainTaskObj                         
+70080000  gMainTaskStack                       
+7009c244  gMpuConfig                           
+7009c250  gMpuRegionConfig                     
+700868e0  gRovDummyQueue                       
+7009bf80  gSciclientMap                        
+7009eb98  gSciclientSecProxyCfg                
+7009ec3c  gSocModules                          
+7009ebb8  gSocModulesClockFrequency            
+70086590  gTaskP_ctrl                          
+7009ec4c  gUartConfig                          
+7009ec80  gUartConfigNum                       
+700984cc  getdevice                            
+7009b488  lseek                                
+70099d01  main                                 
+70093a44  malloc                               
+70095bdc  memalign                             
+700869d4  parmbuf                              
+7009be80  putchar                              
+7009bd71  putchar_                             
+7009bbe1  pvPortMalloc                         
+7009ba61  pvTaskIncrementMutexHeldCount        
+7009ec88  pxCurrentTCB                         
+70097671  pxPortInitialiseStack                
+7009531c  remove                               
+70097024  setvbuf                              
+70093f00  strcmp                               
+7009bdf1  uiPortGetRunTimeCounterValue         
+7009ec8c  ulPortInterruptNesting               
+7009ec90  ulPortSchedularRunning               
+7009ec94  ulPortTaskHasFPUContext              
+7009ec98  ulPortYieldRequired                  
+7009b2b1  ulTaskGetIdleRunTimeCounter          
+7009b801  ulTaskGetRunTimeCounter              
+7009ae78  unlink                               
+7009aec1  uxListRemove                         
+7009bef1  uxTaskGetNumberOfTasks               
+7009b831  vApplicationGetIdleTaskMemory        
+7009b861  vApplicationGetTimerTaskMemory       
+7009bf31  vApplicationIdleHook                 
+7009a6f1  vApplicationLoadHook                 
+7009b571  vApplicationStackOverflowHook        
+7009b711  vListInitialise                      
+7009bea1  vListInitialiseItem                  
+7009a681  vListInsert                          
+7009b2f1  vListInsertEnd                       
+7009bf61  vPortConfigTimerForRunTimeStats      
+7009bb41  vPortFree                            
+7009db1c  vPortRestoreTaskContext              
+7009b5f1  vPortTimerTickHandler                
+7009bf71  vPortValidateInterruptPriority       
+7009bc41  vPortYeildFromISR                    
+70098671  vQueueAddToRegistry                  
+7009a761  vQueueWaitForMessageRestricted       
+7009a531  vTaskDelay                           
+70097401  vTaskDelete                          
+7009a5a1  vTaskEnterCritical                   
+70098c41  vTaskExitCritical                    
+7009ba91  vTaskInternalSetTimeOutState         
+7009beb1  vTaskMissedYield                     
+7009ade1  vTaskPlaceOnEventList                
+70099d91  vTaskPlaceOnEventListRestricted      
+700960d1  vTaskPriorityDisinheritAfterTimeout  
+700997b1  vTaskStartScheduler                  
+7009be91  vTaskSuspendAll                      
+70095f31  vTaskSwitchContext                   
+7009b921  vprintf_                             
+7009b4f4  write                                
+7009bb81  xPortStartScheduler                  
+7009b981  xQueueCreateMutex                    
+7009b5b1  xQueueCreateMutexStatic              
+70098cf1  xQueueGenericCreate                  
+70097de1  xQueueGenericCreateStatic            
+700979d1  xQueueGenericReset                   
+70094ef1  xQueueGenericSend                    
+70096401  xQueueGiveFromISR                    
+7009a2f1  xQueueGiveMutexRecursive             
+70095321  xQueueReceive                        
+70096c41  xQueueReceiveFromISR                 
+700863f0  xQueueRegistry                       
+70095111  xQueueSemaphoreTake                  
+7009a271  xQueueTakeMutexRecursive             
+70097fc1  xTaskCheckForTimeOut                 
+7009ace1  xTaskCreate                          
+7009a901  xTaskCreateStatic                    
+7009bd91  xTaskGetCurrentTaskHandle            
+7009b3e1  xTaskGetSchedulerState               
+7009bba1  xTaskGetTickCount                    
+700947e1  xTaskIncrementTick                   
+70096af1  xTaskPriorityDisinherit              
+70096841  xTaskPriorityInherit                 
+70095501  xTaskRemoveFromEventList             
+70094a51  xTaskResumeAll                       
+700990e1  xTimerCreateTimerTask                
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                                 
+-------   ----                                 
+00000000  __TI_ATRegion0_region_sz             
+00000000  __TI_ATRegion0_src_addr              
+00000000  __TI_ATRegion0_trg_addr              
+00000000  __TI_ATRegion1_region_sz             
+00000000  __TI_ATRegion1_src_addr              
+00000000  __TI_ATRegion1_trg_addr              
+00000000  __TI_ATRegion2_region_sz             
+00000000  __TI_ATRegion2_src_addr              
+00000000  __TI_ATRegion2_trg_addr              
+00000000  __TI_static_base__                   
+00000000  _vectors                             
+00000100  __ABORT_STACK_SIZE                   
+00000100  __FIQ_STACK_SIZE                     
+00000100  __IRQ_STACK_SIZE                     
+00000100  __UNDEFINED_STACK_SIZE               
+00001000  __SVC_STACK_SIZE                     
+00004000  __STACK_SIZE                         
+00008000  __SYSMEM_SIZE                        
+70080000  __BSS_START                          
+70080000  gMainTaskStack                       
+70085000  gHwiCtrl                             
+700861d0  _CIOBUF_                             
+700861d0  __CIOBUF_                            
+700863f0  xQueueRegistry                       
+700864f0  __TI_tmpnams                         
+70086590  gTaskP_ctrl                          
+700867f8  gMainTaskObj                         
+700868e0  gRovDummyQueue                       
+70086930  gClockCtrl                           
+700869d4  parmbuf                              
+70086a00  gMainTask                            
+70086a20  __BSS_END                            
+70086a20  _sys_memory                          
+7008ea20  __stack                              
+70092a20  __STACK_END                          
+70093454  __aeabi_memclr                       
+70093454  __aeabi_memclr4                      
+70093454  __aeabi_memclr8                      
+70093a44  malloc                               
+70093f00  strcmp                               
+70094291  Sciclient_service                    
+70094561  TimerP_setup                         
+700947dc  __aeabi_ldiv0                        
+700947e1  xTaskIncrementTick                   
+70094a48  __aeabi_memcpy                       
+70094a48  __aeabi_memcpy4                      
+70094a48  __aeabi_memcpy8                      
+70094a4c  _nop                                 
+70094a51  xTaskResumeAll                       
+70094cac  fseek                                
+70094ef1  xQueueGenericSend                    
+70095111  xQueueSemaphoreTake                  
+7009531c  remove                               
+70095321  xQueueReceive                        
+70095501  xTaskRemoveFromEventList             
+700956c1  SOC_moduleSetClockFrequency          
+70095881  SOC_moduleSetClockFrequencyWithParent
+70095a34  free                                 
+70095bdc  aligned_alloc                        
+70095bdc  memalign                             
+70095f31  vTaskSwitchContext                   
+700960d1  vTaskPriorityDisinheritAfterTimeout  
+70096271  ClockP_init                          
+70096401  xQueueGiveFromISR                    
+70096571  Sciclient_pmQueryModuleClkFreq       
+70096841  xTaskPriorityInherit                 
+700969a1  Pinmux_config                        
+70096af1  xTaskPriorityDisinherit              
+70096c41  xQueueReceiveFromISR                 
+70096d91  Sciclient_pmSetModuleClkFreq         
+70097024  setvbuf                              
+70097401  vTaskDelete                          
+70097671  pxPortInitialiseStack                
+70097798  __udivmoddi4                         
+700979d1  xQueueGenericReset                   
+70097ce4  fputc                                
+70097de1  xQueueGenericCreateStatic            
+70097ed1  AddrTranslateP_getLocalAddr          
+70097fc1  xTaskCheckForTimeOut                 
+70098181  Pinmux_unlockMMR                     
+70098261  Sciclient_getCurrentContext          
+70098401  ClockP_getTimeUsec                   
+700984cc  getdevice                            
+70098671  vQueueAddToRegistry                  
+70098801  CycleCounterP_init                   
+70098821  CycleCounterP_reset                  
+70098871  CycleCounterP_nsToTicks              
+700988b1  CycleCounterP_enableUserAccess       
+700988c1  freertos_main                        
+70098974  fseeko                               
+70098a31  UART_init                            
+70098ae0  __TI_closefile                       
+70098c41  vTaskExitCritical                    
+70098cf1  xQueueGenericCreate                  
+70098da1  Sciclient_pmGetModuleClkNumParent    
+70098f94  HOSTrename                           
+70099041  Sciclient_getContext                 
+700990e1  xTimerCreateTimerTask                
+70099181  Sciclient_pmGetModuleClkFreq         
+70099221  Sciclient_pmGetModuleClkParent       
+700992bc  __TI_wrt_ok                          
+70099361  Module_clockSetFrequency             
+70099401  SOC_controlModuleUnlockMMR           
+700994a1  Sciclient_pmModuleGetClkStatus       
+70099541  Sciclient_pmSetModuleClkParent       
+700995dc  HOSTlseek                            
+70099681  Sciclient_init                       
+70099718  HOSTopen                             
+700997b1  vTaskStartScheduler                  
+70099851  SOC_moduleClockEnable                
+700998f1  Sciclient_pmSetModuleState           
+70099991  _DebugP_logZone                      
+70099a31  Sciclient_pmModuleClkRequest         
+70099be1  Sciclient_pmGetModuleState           
+70099c6c  close                                
+70099d01  main                                 
+70099d91  vTaskPlaceOnEventListRestricted      
+70099e1c  __TI_doflush                         
+70099eb1  SOC_controlModuleLockMMR             
+7009a058  HOSTread                             
+7009a0dc  HOSTwrite                            
+7009a161  SemaphoreP_pend                      
+7009a1f1  _DebugP_assert                       
+7009a271  xQueueTakeMutexRecursive             
+7009a2f1  xQueueGiveMutexRecursive             
+7009a371  SemaphoreP_constructMutex            
+7009a450  HOSTunlink                           
+7009a531  vTaskDelay                           
+7009a5a1  vTaskEnterCritical                   
+7009a611  Pinmux_lockMMR                       
+7009a681  vListInsert                          
+7009a6f1  vApplicationLoadHook                 
+7009a761  vQueueWaitForMessageRestricted       
+7009a7d1  SemaphoreP_post                      
+7009a834  HOSTclose                            
+7009a8a1  Sciclient_pmSetModuleRst             
+7009a901  xTaskCreateStatic                    
+7009a9bc  __TI_cleanup                         
+7009aa14  __TI_readmsg                         
+7009aa6c  __TI_writemsg                        
+7009aab8  C$$IO$$                              
+7009aac4  exit                                 
+7009ab18  finddevice                           
+7009abc4  __TI_auto_init_nobinit_nopinit       
+7009ac21  Sciclient_getDevId                   
+7009ace1  xTaskCreate                          
+7009ad41  TaskP_loadUpdateAll                  
+7009ad91  Module_clockEnable                   
+7009ade1  vTaskPlaceOnEventList                
+7009ae78  unlink                               
+7009aec1  uxListRemove                         
+7009b171  Dpl_init                             
+7009b2b1  ulTaskGetIdleRunTimeCounter          
+7009b2f1  vListInsertEnd                       
+7009b371  System_init                          
+7009b3a8  CycleCounterP_getCount32             
+7009b3b0  PmuP_setup                           
+7009b3b8  PmuP_enableCounters                  
+7009b3c0  PmuP_disableCounters                 
+7009b3c8  PmuP_getOverflowStatus               
+7009b3d0  PmuP_clearOverflowStatus             
+7009b3d8  PmuP_setUserEnable                   
+7009b3e1  xTaskGetSchedulerState               
+7009b421  TimerP_Params_init                   
+7009b488  lseek                                
+7009b4f4  write                                
+7009b531  ClockP_timerTickIsr                  
+7009b571  vApplicationStackOverflowHook        
+7009b5b1  xQueueCreateMutexStatic              
+7009b5f1  vPortTimerTickHandler                
+7009b651  LoggerTask                           
+7009b711  vListInitialise                      
+7009b741  DebugP_logZoneEnable                 
+7009b7a1  TimerP_clearOverflowInt              
+7009b801  ulTaskGetRunTimeCounter              
+7009b831  vApplicationGetIdleTaskMemory        
+7009b861  vApplicationGetTimerTaskMemory       
+7009b921  vprintf_                             
+7009b981  xQueueCreateMutex                    
+7009b9e1  SOC_getSelfCpuClk                    
+7009ba04  __aeabi_uldivmod                     
+7009ba61  pvTaskIncrementMutexHeldCount        
+7009ba91  vTaskInternalSetTimeOutState         
+7009bac1  ClockP_usecToTicks                   
+7009bae1  Pinmux_init                          
+7009bb01  Sciclient_getRxThreadId              
+7009bb21  Sciclient_getTxThreadId              
+7009bb41  vPortFree                            
+7009bb81  xPortStartScheduler                  
+7009bba1  xTaskGetTickCount                    
+7009bbc1  CSL_secProxyGetDataAddr              
+7009bbe1  pvPortMalloc                         
+7009bc41  vPortYeildFromISR                    
+7009bc5c  TI_memcpy_small                      
+7009bc81  ControlTask                          
+7009bca1  OperatorTask                         
+7009bce1  TimerP_start                         
+7009bd01  TimerP_stop                          
+7009bd18  TI_memset_small                      
+7009bd51  TimerP_isOverflowed                  
+7009bd71  putchar_                             
+7009bd91  xTaskGetCurrentTaskHandle            
+7009bdb1  TimerP_getCount                      
+7009bdd1  TimerP_getReloadCount                
+7009bdf1  uiPortGetRunTimeCounterValue         
+7009be41  ClockP_getTimerCount                 
+7009be51  ClockP_timerClearOverflowInt         
+7009be60  __aeabi_memset                       
+7009be60  __aeabi_memset4                      
+7009be60  __aeabi_memset8                      
+7009be80  putchar                              
+7009be91  vTaskSuspendAll                      
+7009bea1  vListInitialiseItem                  
+7009beb1  vTaskMissedYield                     
+7009bed1  PowerClock_init                      
+7009bee1  Sciclient_getSelfDevIdCore           
+7009bef1  uxTaskGetNumberOfTasks               
+7009bf31  vApplicationIdleHook                 
+7009bf41  Drivers_uartInit                     
+7009bf51  Board_init                           
+7009bf61  vPortConfigTimerForRunTimeStats      
+7009bf71  vPortValidateInterruptPriority       
+7009bf80  gSciclientMap                        
+7009c23c  gCacheConfig                         
+7009c244  gMpuConfig                           
+7009c250  gMpuRegionConfig                     
+7009d03c  gCacheL1dCacheLineSize               
+7009d040  gCacheL1pCacheLineSize               
+7009d051  HwiP_enableInt                       
+7009d091  HwiP_disableInt                      
+7009d0f1  HwiP_restoreInt                      
+7009d121  HwiP_clearInt                        
+7009d161  HwiP_post                            
+7009d1a1  HwiP_Params_init                     
+7009d1d1  HwiP_construct                       
+7009d3c1  HwiP_destruct                        
+7009d431  HwiP_init                            
+7009d5e1  HwiP_inISR                           
+7009d611  HwiP_irq_handler_c                   
+7009d751  HwiP_fiq_handler                     
+7009d8c1  HwiP_reserved_handler                
+7009d901  HwiP_undefined_handler_c             
+7009d921  HwiP_user_undefined_handler_c        
+7009d941  HwiP_prefetch_abort_handler_c        
+7009d9e1  HwiP_user_prefetch_abort_handler_c   
+7009da21  HwiP_data_abort_handler_c            
+7009dae1  HwiP_user_data_abort_handler_c       
+7009db1c  vPortRestoreTaskContext              
+7009db54  HwiP_svc_handler                     
+7009dbc4  HwiP_irq_handler                     
+7009dd08  HwiP_data_abort_handler              
+7009dd4c  HwiP_prefetch_abort_handler          
+7009dd98  HwiP_undefined_handler               
+7009ddc8  GET_DFSR                             
+7009ddd0  GET_ADFSR                            
+7009ddd8  GET_DFAR                             
+7009dde0  GET_IFSR                             
+7009dde8  GET_AIFSR                            
+7009ddf0  GET_IFAR                             
+7009ddf8  GET_SPSR                             
+7009de0c  HwiP_disable                         
+7009de1c  HwiP_disableFIQ                      
+7009de2c  HwiP_enable                          
+7009de3c  HwiP_enableFIQ                       
+7009de4c  HwiP_restore                         
+7009de54  HwiP_enableVIC                       
+7009de64  HwiP_disableVIC                      
+7009de74  HwiP_getCPSR                         
+7009de80  CacheP_disableL1d                    
+7009dea8  CacheP_disableL1p                    
+7009dec0  CacheP_enableL1d                     
+7009ded8  CacheP_enableL1p                     
+7009def0  CacheP_invL1d                        
+7009df28  CacheP_invL1p                        
+7009df64  CacheP_invL1dAll                     
+7009df6c  CacheP_invL1pAll                     
+7009df74  CacheP_wb                            
+7009dfb0  CacheP_wbInv                         
+7009dfec  CacheP_wbAll                         
+7009e094  CacheP_wbInvAll                      
+7009e0ac  CacheP_wbInvAllAsm                   
+7009e14c  CacheP_getEnabled                    
+7009e184  CacheP_getCacheLevelInfo             
+7009e190  CacheP_configForceWrThru             
+7009e1b0  CacheP_setDLFO                       
+7009e1c1  CacheP_init                          
+7009e251  CacheP_disable                       
+7009e2a1  CacheP_enable                        
+7009e2e1  CacheP_inv                           
+7009e321  MpuP_getAttrs                        
+7009e381  MpuP_RegionAttrs_init                
+7009e3b1  MpuP_setRegion                       
+7009e441  MpuP_isEnable                        
+7009e451  MpuP_disable                         
+7009e491  MpuP_enable                          
+7009e4e1  MpuP_init                            
+7009e581  MpuP_isUserAuthorizedToAccessMemory  
+7009e660  MpuP_disableAsm                      
+7009e678  MpuP_disableBRAsm                    
+7009e688  MpuP_enableAsm                       
+7009e6a0  MpuP_enableBRAsm                     
+7009e6b0  MpuP_isEnableAsm                     
+7009e6c4  MpuP_setRegionAsm                    
+7009e6e0  _c_int00_sbl                         
+7009e704  _c_int00                             
+7009e831  _DebugP_assertNoLog                  
+7009e861  _system_pre_init                     
+7009e891  __mpu_init                           
+7009e8a0  C$$EXIT                              
+7009e8a0  abort                                
+7009e8a8  _ftable                              
+7009ead0  _device                              
+7009eb48  _stream                              
+7009eb98  gSciclientSecProxyCfg                
+7009ebb8  gSocModulesClockFrequency            
+7009ebd8  gClockConfig                         
+7009ec20  gAddrTranslateConfig                 
+7009ec2c  __TI_cleanup_ptr                     
+7009ec30  __TI_dtors_ptr                       
+7009ec3c  gSocModules                          
+7009ec4c  gUartConfig                          
+7009ec54  FreeRTOS_errno                       
+7009ec68  __TI_ft_end                          
+7009ec6c  _lock                                
+7009ec70  _unlock                              
+7009ec78  gDebugLogZone                        
+7009ec7c  gHwiConfig                           
+7009ec80  gUartConfigNum                       
+7009ec88  pxCurrentTCB                         
+7009ec8c  ulPortInterruptNesting               
+7009ec90  ulPortSchedularRunning               
+7009ec94  ulPortTaskHasFPUContext              
+7009ec98  ulPortYieldRequired                  
+7009ece0  __IRQ_STACK_START                    
+7009ede0  __FIQ_STACK_START                    
+7009ede0  __IRQ_STACK_END                      
+7009eee0  __FIQ_STACK_END                      
+7009eee0  __SVC_STACK_START                    
+7009fee0  __ABORT_STACK_START                  
+7009fee0  __SVC_STACK_END                      
+7009ffe0  __ABORT_STACK_END                    
+7009ffe0  __UNDEFINED_STACK_START              
+700a00e0  __UNDEFINED_STACK_END                
+ffffffff  __TI_pprof_out_hndl                  
+ffffffff  __TI_prof_data_size                  
+ffffffff  __TI_prof_data_start                 
+ffffffff  __binit__                            
+ffffffff  binit                                
+UNDEFED   __TI_CINIT_Base                      
+UNDEFED   __TI_CINIT_Limit                     
+UNDEFED   __TI_Handler_Table_Base              
+UNDEFED   __TI_Handler_Table_Limit             
+UNDEFED   _system_post_cinit                   
+
+[353 symbols]
